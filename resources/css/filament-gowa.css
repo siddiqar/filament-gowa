@@ -1,0 +1,1007 @@
+.fg-inbox {
+    display: grid;
+    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1rem;
+    height: clamp(36rem, calc(100dvh - 12rem), 68rem);
+    min-height: 36rem;
+    --fg-border: var(--gray-200);
+    --fg-surface: #ffffff;
+    --fg-surface-muted: var(--gray-50);
+    --fg-surface-hover: var(--gray-100);
+    --fg-text: var(--gray-950);
+    --fg-text-muted: var(--gray-500);
+    --fg-bubble-in: var(--gray-100);
+    --fg-bubble-out: color-mix(in oklab, var(--primary-500) 13%, #ffffff);
+}
+
+.dark .fg-inbox {
+    --fg-border: var(--gray-800);
+    --fg-surface: var(--gray-900);
+    --fg-surface-muted: color-mix(in oklab, var(--gray-900) 55%, #000000);
+    --fg-surface-hover: var(--gray-800);
+    --fg-text: #ffffff;
+    --fg-text-muted: var(--gray-400);
+    --fg-bubble-in: var(--gray-800);
+    --fg-bubble-out: color-mix(in oklab, var(--primary-500) 26%, var(--gray-900));
+}
+
+.fg-inbox:has(> .fg-inbox-assistant > [data-filament-converse-panel]:not([hidden])) {
+    grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr) minmax(18rem, 22rem);
+}
+
+.fg-inbox-assistant {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.fg-inbox-assistant:empty,
+.fg-inbox-assistant:has(> [data-filament-converse-panel][hidden]) {
+    display: none;
+}
+
+.fg-inbox-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-list {
+    background: var(--fg-surface-muted);
+}
+
+.fg-inbox-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid var(--fg-border);
+}
+
+.fg-inbox-list-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.fg-inbox-list-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-list-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg-text);
+}
+
+.fg-inbox-unread-total {
+    flex-shrink: 0;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--primary-700);
+    background: color-mix(in oklab, var(--primary-500) 14%, transparent);
+}
+
+.dark .fg-inbox-unread-total {
+    color: var(--primary-300);
+}
+
+.fg-inbox-filters,
+.fg-inbox-header,
+.fg-inbox-context,
+.fg-inbox-composer {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--fg-border);
+}
+
+.fg-inbox-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.fg-inbox-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.fg-inbox-search-icon {
+    position: absolute;
+    left: 0.65rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--fg-text-muted);
+    pointer-events: none;
+}
+
+.fg-inbox-search-input {
+    width: 100%;
+    height: 2.15rem;
+    padding: 0 0.75rem 0 2.1rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 0.55rem;
+    background: var(--fg-surface);
+    color: var(--fg-text);
+    font-size: 0.8rem;
+}
+
+.fg-inbox-search-input::placeholder {
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-search-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary-500) 20%, transparent);
+}
+
+.fg-inbox-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.fg-inbox-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    color: var(--fg-text-muted);
+    cursor: pointer;
+}
+
+.fg-inbox-conversations {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.35rem;
+}
+
+.fg-inbox-conversation {
+    width: 100%;
+    display: flex;
+    gap: 0.65rem;
+    padding: 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.fg-inbox-conversation:hover {
+    background: var(--fg-surface-hover);
+}
+
+.fg-inbox-conversation--active {
+    background: color-mix(in oklab, var(--primary-500) 8%, var(--fg-surface));
+    border-color: color-mix(in oklab, var(--primary-500) 35%, transparent);
+}
+
+.fg-inbox-avatar {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: color-mix(in oklab, var(--primary-500) 16%, transparent);
+    color: var(--primary-600);
+}
+
+.dark .fg-inbox-avatar {
+    color: var(--primary-300);
+}
+
+.fg-inbox-avatar--lg {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.82rem;
+}
+
+.fg-inbox-conversation-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.fg-inbox-conversation-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.fg-inbox-conversation-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--fg-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-time {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    color: var(--fg-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.fg-inbox-preview {
+    font-size: 0.76rem;
+    color: var(--fg-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-conversation-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    padding-top: 0.15rem;
+}
+
+.fg-inbox-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    max-width: 100%;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 9999px;
+    font-size: 0.66rem;
+    color: var(--fg-text-muted);
+    background: var(--fg-surface);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-chip--success {
+    color: var(--success-700);
+    border-color: color-mix(in oklab, var(--success-500) 35%, var(--fg-border));
+    background: color-mix(in oklab, var(--success-500) 10%, var(--fg-surface));
+}
+
+.fg-inbox-chip--danger {
+    color: var(--danger-700);
+    border-color: color-mix(in oklab, var(--danger-500) 35%, var(--fg-border));
+    background: color-mix(in oklab, var(--danger-500) 10%, var(--fg-surface));
+}
+
+.dark .fg-inbox-chip--danger {
+    color: var(--danger-400);
+}
+
+.dark .fg-inbox-chip--success {
+    color: var(--success-400);
+}
+
+.fg-inbox-unread-count {
+    flex-shrink: 0;
+    min-width: 1.2rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 9999px;
+    background: var(--primary-600);
+    color: #ffffff;
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.fg-inbox-more {
+    margin: 0.65rem auto;
+    display: block;
+}
+
+.fg-inbox-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.fg-inbox-empty-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-empty-title {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--fg-text);
+}
+
+.fg-inbox-empty-copy {
+    margin: 0 0 0.5rem;
+    font-size: 0.72rem;
+    color: var(--fg-text-muted);
+    line-height: 1.45;
+}
+
+.fg-qr-modal,
+.fg-pair-code-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.fg-qr-modal__image {
+    display: block;
+    width: 12rem;
+    height: 12rem;
+    padding: 0.5rem;
+    border: 1px solid var(--gray-200);
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    object-fit: contain;
+}
+
+.dark .fg-qr-modal__image {
+    border-color: var(--gray-700);
+}
+
+.fg-qr-modal__text,
+.fg-pair-code-modal__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--gray-600);
+}
+
+.dark .fg-qr-modal__text,
+.dark .fg-pair-code-modal__text {
+    color: var(--gray-400);
+}
+
+.fg-qr-modal__hint,
+.fg-pair-code-modal__hint {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--gray-500);
+}
+
+.fg-qr-modal__error {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--danger-600);
+}
+
+.dark .fg-qr-modal__error {
+    color: var(--danger-400);
+}
+
+.fg-qr-modal__success,
+.fg-pair-code-modal__success {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--success-700);
+}
+
+.dark .fg-qr-modal__success,
+.dark .fg-pair-code-modal__success {
+    color: var(--success-400);
+}
+
+.fg-pair-code-modal__code {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--gray-950);
+}
+
+.dark .fg-pair-code-modal__code {
+    color: #ffffff;
+}
+
+.fg-inbox-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.fg-inbox-header-main {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.fg-inbox-heading {
+    min-width: 0;
+}
+
+.fg-inbox-heading-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.fg-inbox-list-heading .fg-inbox-title,
+.fg-inbox-heading .fg-inbox-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--fg-text);
+}
+
+.fg-inbox-status-pill {
+    flex-shrink: 0;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--primary-700);
+    background: color-mix(in oklab, var(--primary-500) 14%, transparent);
+}
+
+.dark .fg-inbox-status-pill {
+    color: var(--primary-300);
+}
+
+.fg-inbox-status-pill--closed {
+    color: var(--success-700);
+    background: color-mix(in oklab, var(--success-500) 13%, transparent);
+}
+
+.dark .fg-inbox-status-pill--closed {
+    color: var(--success-400);
+}
+
+.fg-inbox-subtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.75rem;
+    color: var(--fg-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fg-inbox-assign {
+    min-width: 11rem;
+}
+
+.fg-inbox-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    background: var(--fg-surface-muted);
+}
+
+.fg-inbox-timeline {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-day {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+    background: var(--fg-surface-muted);
+    color: var(--fg-text-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.fg-inbox-day-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.fg-inbox-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.fg-inbox-message--outbound {
+    align-items: flex-end;
+}
+
+.fg-inbox-bubble-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    max-width: min(80%, 34rem);
+    min-width: 0;
+}
+
+.fg-inbox-message--outbound .fg-inbox-bubble-wrap {
+    align-items: flex-end;
+}
+
+.fg-inbox-bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.85rem;
+    background: var(--fg-bubble-in);
+    color: var(--fg-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.fg-inbox-message--outbound .fg-inbox-bubble {
+    background: var(--fg-bubble-out);
+}
+
+.fg-inbox-bubble-text {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fg-inbox-attachment-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 12rem;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 0.55rem;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-attachment-media {
+    flex-shrink: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.4rem;
+    background: var(--fg-surface-muted);
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-attachment-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+}
+
+.fg-inbox-attachment-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fg-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-attachment-description {
+    font-size: 0.68rem;
+    color: var(--fg-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-attachment-action {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-600);
+    text-decoration: none;
+}
+
+.fg-inbox-attachment-action:hover {
+    text-decoration: underline;
+}
+
+.dark .fg-inbox-attachment-action {
+    color: var(--primary-300);
+}
+
+.fg-inbox-attachment-image-link {
+    display: block;
+    margin: -0.2rem -0.3rem 0;
+    overflow: hidden;
+    border-radius: 0.6rem;
+}
+
+.fg-inbox-attachment-image {
+    display: block;
+    max-width: 18rem;
+    max-height: 14rem;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.6rem;
+}
+
+.fg-inbox-attachment-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.fg-inbox-message-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.35rem;
+    font-size: 0.7rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-message--outbound .fg-inbox-message-meta {
+    justify-content: flex-end;
+}
+
+.fg-inbox-message-time {
+    font-variant-numeric: tabular-nums;
+}
+
+.fg-inbox-message-origin {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fg-inbox-origin-badge {
+    padding: 0.05rem 0.35rem;
+    border-radius: 9999px;
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--primary-700);
+    background: color-mix(in oklab, var(--primary-500) 13%, transparent);
+}
+
+.fg-inbox-origin-badge--ai {
+    color: var(--success-700);
+    background: color-mix(in oklab, var(--success-500) 13%, transparent);
+}
+
+.dark .fg-inbox-origin-badge {
+    color: var(--primary-300);
+}
+
+.dark .fg-inbox-origin-badge--ai {
+    color: var(--success-400);
+}
+
+.fg-inbox-status {
+    display: inline-flex;
+    align-items: center;
+}
+
+.fg-inbox-status-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.fg-inbox-status--failed {
+    color: var(--danger-600);
+    font-weight: 600;
+}
+
+.fg-inbox-status--read {
+    color: var(--primary-500);
+}
+
+.dark .fg-inbox-status--failed {
+    color: var(--danger-400);
+}
+
+.fg-inbox-retry {
+    margin-top: 0.1rem;
+}
+
+.fg-inbox-composer {
+    border-bottom: 0;
+    border-top: 1px solid var(--fg-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-composer-input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.fg-inbox-composer-input {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.fg-inbox-composer textarea {
+    min-height: 2.5rem;
+    max-height: 5.25rem;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.5;
+    resize: none;
+    overflow-y: auto;
+}
+
+.fg-inbox-composer-menu,
+.fg-inbox-send-button {
+    flex-shrink: 0;
+}
+
+.fg-inbox-composer-mode {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 0.45rem;
+    background: var(--fg-surface-muted);
+    color: var(--fg-text-muted);
+    font-size: 0.72rem;
+}
+
+.fg-inbox-mode-clear {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: var(--primary-600);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dark .fg-inbox-mode-clear {
+    color: var(--primary-300);
+}
+
+.fg-inbox-send-button {
+    margin-bottom: 0.05rem;
+}
+
+.fg-inbox-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.fg-inbox-composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.fg-inbox-hint,
+.fg-inbox-uploading,
+.fg-inbox-empty-text {
+    font-size: 0.72rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-file-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.fg-inbox-file {
+    font-size: 0.78rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-error {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--danger-600);
+}
+
+.dark .fg-inbox-error {
+    color: var(--danger-400);
+}
+
+.fg-inbox-empty-chat {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+}
+
+.fg-inbox-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.fg-inbox-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.75rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 0.65rem;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-detail-heading {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 0.75rem;
+    margin: 0;
+}
+
+.fg-inbox-detail-grid dt {
+    font-size: 0.68rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-detail-grid dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--fg-text);
+    overflow-wrap: anywhere;
+}
+
+.fg-inbox-detail-note {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.fg-inbox-detail-link {
+    color: var(--primary-600);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fg-inbox-detail-link:hover {
+    text-decoration: underline;
+}
+
+.dark .fg-inbox-detail-link {
+    color: var(--primary-300);
+}
+
+.fg-inbox-detail-empty {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--fg-text-muted);
+}
+
+.fg-inbox-order-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.55rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 0.5rem;
+    background: var(--fg-surface);
+}
+
+.fg-inbox-order-row--active {
+    border-color: color-mix(in oklab, var(--primary-500) 35%, var(--fg-border));
+    background: color-mix(in oklab, var(--primary-500) 7%, var(--fg-surface));
+}
+
+.fg-inbox-order-body {
+    min-width: 0;
+}
+
+.fg-inbox-order-code {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-text);
+}
+
+.fg-inbox-order-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.7rem;
+    color: var(--fg-text-muted);
+}
+
+@media (max-width: 1024px) {
+    .fg-inbox,
+    .fg-inbox:has(> .fg-inbox-assistant > [data-filament-converse-panel]:not([hidden])) {
+        height: auto;
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .fg-inbox-conversations {
+        max-height: 22rem;
+    }
+
+    .fg-inbox-chat {
+        min-height: 34rem;
+    }
+
+    .fg-inbox-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .fg-inbox-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
